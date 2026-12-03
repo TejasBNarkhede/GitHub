@@ -144,3 +144,37 @@ def get_person_name(one_person:Person)->str:
 p=Person('Ram') 
 
 print(get_person_name(p))
+
+
+print('-'*20)
+# Literal in Typehint
+
+from typing import Literal
+
+
+def set_access(name:str,role:Literal['Admin','Editor','viewer'])->str | None:
+    return f'{name} has a {role} permission '
+
+
+print(set_access('Ram','Admin'))
+
+print(set_access('Shyam','viewer'))
+
+print(set_access('Kiran','Xyz'))
+
+
+print('-'*20)
+
+# Enum in Typehint
+
+from enum import Enum
+class Role(Enum):
+    Admin ='admin'
+    Editor ='editor'
+    Viewer ='viewer'
+
+def assign_role (user:str,role:Role)->str:
+    return f'{user} has a role name = {role.name},role value = {role.value} '
+
+print(assign_role('Ram',Role.Admin))
+
