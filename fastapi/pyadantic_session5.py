@@ -150,3 +150,5 @@ print("-"*15)
 print(o.model_dump())
 print("-"*15)
 print(o.model_dump(exclude={'items':{'__all__internal_cost'}}))
+
+
