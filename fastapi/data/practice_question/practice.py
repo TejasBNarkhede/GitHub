@@ -31,6 +31,100 @@ print(passed_students)
 print("-"*15)
 print(avg_score(passed_students))
 
+"""Q2. OOP Bank Account with Guardrails (Easy — 7 Points)
+Build a plain Python class BankAccount (no Pydantic yet):
+
+Requirements:
+
+__init__(self, owner: str, balance: float = 0.0) stores owner and balance. Raise ValueError if the initial balance < 0.
+deposit(self, amount: float) -> float: adds amount to balance and returns the new balance. Raise ValueError if amount <= 0.
+withdraw(self, amount: float) -> float: subtracts amount from balance and returns the new balance. Raise ValueError if amount <= 0 or if amount > self.balance ("Insufficient funds").
+__str__(self) -> str: returns a clean readable summary like "BankAccount(owner='Ram', balance=1500.00)".
+Verification Checks:
+
+Create an account for "Ram" with 1000.0, deposit 500.0, withdraw 300.0, and print the account.
+Prove via try / except ValueError that withdrawing 5000.0 and depositing -100.0 both raise ValueError."""
+
+class InsufficientBalanceError(Exception):
+    pass
+
+class BankAccount:
+    def __init__(self,owner : str,balance : float = 0.0):
+        self.owner = owner
+        if balance < 0:
+            raise ValueError("Initial balance is zero")
+        self.balance = balance
+
+    def __str__(self)->str:
+        return f"BankAccount(owner = {self.owner},balance = {self.balance})"
+
+    def deposite(self, amount : float) -> float:
+        if amount <= 0:
+            raise ValueError("amount must be gt 0")
+        else:
+            self.balance += amount
+            return self.balance
+
+    def withdrawl(self,amount : float) -> float:
+        if amount <= 0:
+            raise ValueError("amount must be gt 0")
+        elif amount > self.balance:
+            raise InsufficientBalanceError("amount must be less than balance ")
+        else:
+            self.balance -= amount
+            return self.balance
+
+#verification check:
+try:
+    v1=BankAccount(owner="Ram",balance=199.60)
+    print(v1.deposite(500.0))
+    print(v1.withdrawl(300.0))
+
+
+    # print(v1.deposite(-100.0))
+    # print(v1.withdrawl(5000.0))
+
+except ValueError as e:
+    print(e)
+except InsufficientBalanceError as e:
+    print(e)
+
+"""Q3. OOP Inheritance & Polymorphism (BaseProcessor) (Medium — 7 Points)
+You are building a lightweight text preprocessing pipeline in pure Python OOP:
+
+Requirements:
+
+Create a parent class BaseProcessor:
+__init__(self, name: str) stores self.name.
+process(self, text: str) raises NotImplementedError("Subclasses must implement process()").
+Create child class TextCleaner(BaseProcessor) that overrides process(self, text: str) -> str to strip leading/trailing spaces and convert the text to lowercase.
+Create child class WordCounter(BaseProcessor) that overrides process(self, text: str) -> int to return the number of words in the cleaned text.
+Put instances of both subclasses into a processors list, loop over them on "   Hello AI Engineers   ", and print f"{p.name} -> {p.process(sample)}"."""
+
+class Baseprocessor():
+    def __init__(self,name:str):
+        self.name = name
+
+    def process(self,text: str):
+        raise NotImplementedError("subclasses must implement process()")
+
+class Textcleaner(Baseprocessor):
+    def process(self, text : str)->str:
+        return text.strip().lower()
+
+class Wordcounter(Baseprocessor):
+    def process(self, text: str)-> int:
+        return len(text.split())
+
+try:
+    listt=[Textcleaner('Cleaner'),Wordcounter('Counter')]
+    textt ="    hello ai engg   "
+
+    for i in listt:
+        print(f"{i.name} --> {i.process(textt)}")
+
+except NotImplementedError as e:
+    print(e)
 
 """
 Q4. Type-Annotated Functions, Literal, & StrEnum (Easy — 8 Points)
