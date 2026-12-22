@@ -47,7 +47,7 @@ print(pricevalidate(min_price='100',max_price='150'))
 
 print('-'*30)
 
-# model validotor
+# model validotor mode afterr
 from datetime import datetime,date
 from typing import Self,Annotated
 class vacationdates(BaseModel):
@@ -230,29 +230,38 @@ print('-'*30)
 
 # assignment
 import re
-class usersignup(BaseModel):
-    username:str
-    password:SecretStr
-    confirm_password:SecretStr
 
-    @field_validator(mode='after')
+from pydantic import BaseModel, SecretStr, field_validator, model_validator
+
+class usersignup(BaseModel):
+
+    username: str
+    password: SecretStr
+    confirm_password: SecretStr
+
+    @field_validator('username', mode='after')
     @classmethod
     def validate(cls, v):
-        if len(v)>8:
-            raise ValueError('password contains at last 8 character')
-        if not  re.search(r'\d',v):
-            raise ValueError('password must be contain at least on e digit')
+
+        if len(v) < 8:
+            raise ValueError('username must contain at least 8 characters')
+
+        if not re.search(r'\d', v):
+            raise ValueError('username must contain at least one digit')
+
         return v
 
     @model_validator(mode='after')
     def check_passwords(self):
-        if self.password !=self.confirm_password:
-            raise ValueError('password do not match ')
+
+        if self.password != self.confirm_password:
+            raise ValueError('passwords do not match')
+
         return self
 
 
 u = usersignup(
-    username='tejas',
+    username='tejas1234',
     password='Tejas1234',
     confirm_password='Tejas1234'
 )
