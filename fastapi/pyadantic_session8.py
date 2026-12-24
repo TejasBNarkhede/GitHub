@@ -89,6 +89,8 @@ class LLMJOb(BaseModel):
 
 print(LLMJOb(question='Explain fastapi'))
 print('-'*30)
+
+
 #reausable function validators
 #beforevalidaotor and aftervalidator
  
@@ -186,7 +188,7 @@ print(b.model_dump(mode='json'))
 
 
 print('-'*30)
-
+#  wrap serilizer
 class safeproviderconfig(BaseModel):
     provider:str
     api_key:SecretStr
@@ -302,3 +304,25 @@ b = Blog(tags='Python, Django, PYTHON,  Pandas, Django')
 
 print(b)
 print(b.tags)
+
+
+
+# 3. Create `PredictionLog(label: str, confidence: float | None = None)` with `@field_serializer('confidence', when_used='json-unless-none')` rounding to 3 decimals.
+
+from pydantic import BaseModel,ValidationError,field_serializer
+
+class predictionLog(BaseModel):
+    label : str
+    confidence : float | None = None
+
+
+    @field_serializer("confidence",when_used="json-unless-none")
+    def roundd(self,s):
+        return round(s,3)
+
+
+v = predictionLog(label="gpt-4",confidence=1.33902)
+
+print(v.model_dump())
+print(v.model_dump(mode="json"))
+print(v.model_dump_json())
