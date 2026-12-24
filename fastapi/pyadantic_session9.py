@@ -152,3 +152,102 @@ class user(BaseModel):
 print(user(username='  ram  ',city='  mumbai '))
 
 
+###
+#use_enum_value =True
+#validate_default=True
+#coerce_numbers_to_str=True
+#from_attributes=True
+#arbitrary_types_allowed=True
+ 
+print('-'*30)
+#use_enum_value =True
+from pydantic import BaseModel, ConfigDict
+from enum import Enum
+
+class Status(Enum):
+    ACTIVE = 'active'
+    INACTIVE = 'inactive'
+
+class Student(BaseModel):
+    model_config = ConfigDict(use_enum_values=True)
+
+    status: Status
+
+s = Student(status=Status.ACTIVE)
+
+print(s.status)
+print(type(s.status))
+
+ 
+print('-'*30)
+
+#validate_default=True
+class Student(BaseModel):
+    model_config = ConfigDict(validate_default=True)
+
+    age: int = '23'
+
+s = Student()
+
+print(s.age)
+print(type(s.age))
+
+
+print('-'*30)
+#coerce_numbers_to_str=True
+class Student(BaseModel):
+    model_config = ConfigDict(coerce_numbers_to_str=True)
+
+    name: str
+    mobile: str
+
+s = Student(
+    name=123,
+    mobile=9876543210
+)
+
+print(s)
+
+print('-'*30)
+#from_attributes=True
+class StudentData:
+    def __init__(self):
+        self.name = 'Tejas'
+        self.age = 23
+
+class Student(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    name: str
+    age: int
+
+obj = StudentData()
+
+s = Student.model_validate(obj)
+
+print(s)
+
+
+print('-'*30)
+#arbitrary_types_allowed=True
+class Company:
+    def __init__(self, name):
+        self.name = name
+
+class Student(BaseModel):
+    model_config = ConfigDict(arbitrary_types_allowed=True)
+
+    name: str
+    company: Company
+
+c = Company('Google')
+
+s = Student(
+    name='Tejas',
+    company=c
+)
+
+print(s.name)
+print(s.company.name)
+
+
