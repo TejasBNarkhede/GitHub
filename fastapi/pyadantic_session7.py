@@ -124,7 +124,8 @@ class SafeStudent(BaseModel):
 
     @field_validator('age',mode='wrap')
     @classmethod
-    def safe_age(cls, v:Any,handler)->int:
+    def safe_age(cls, v:Any,handler):
+           
             print('1 . BEFORE handler:',repr(v))
             try:
                      result=handler(v)
@@ -132,7 +133,9 @@ class SafeStudent(BaseModel):
                      print('->> Handler failed ! using fallback 18')
                      return 18
             print('2 After handler :',result)
+           
             return result
+    
 
 s=SafeStudent(age=21)
 print(s)
